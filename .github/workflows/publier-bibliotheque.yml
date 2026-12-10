@@ -10,7 +10,9 @@ on:
 
 permissions:
   contents: read
-  id-token: write # provenance npm : prouve que le paquet vient de ce dépôt et de ce build
+  # Publication de confiance (Trusted Publishing) : GitHub fournit une preuve d'identité
+  # du workflow, que npm échange contre un droit de publication temporaire. Aucun jeton stocké.
+  id-token: write
 
 jobs:
   publier:
@@ -30,6 +32,9 @@ jobs:
             echo "Le tag $GITHUB_REF_NAME ne correspond pas à la version $VERSION"; exit 1
           fi
 
+      # La publication de confiance demande npm 11.5.1 ou plus récent
+      - run: npm install -g npm@12
+
       - name: Version déjà publiée ?
         id: deja
         run: |
@@ -45,6 +50,4 @@ jobs:
 
       - name: Publier sur npm
         if: steps.deja.outputs.publiee != 'oui'
-        run: npm publish ./dist/activity-calendar --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish ./dist/activity-calendar --access public
