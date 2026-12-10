@@ -1,0 +1,52 @@
+# @manooweb/activity-calendar
+
+Calendrier mensuel de séances sportives pour Angular : une case par jour, avec la durée et la distance de la séance, et le bilan du mois.
+
+## Utilisation
+
+```ts
+import { Calendrier, Sortie } from '@manooweb/activity-calendar';
+
+@Component({
+  imports: [Calendrier],
+  template: `<mw-calendrier
+    [annee]="2026"
+    [mois]="12"
+    [objectifSecondes]="1800"
+    [sorties]="sorties"
+  />`,
+})
+export class MaPage {
+  sorties: Sortie[] = [{ date: '2026-12-01', dureeSecondes: 1821, distanceKm: 5.07 }];
+}
+```
+
+La bibliothèque ne charge aucune donnée : c'est l'application qui lui fournit les séances.
+
+| Entrée             | Rôle                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `annee`, `mois`    | Mois affiché (mois de 1 à 12)                                                           |
+| `sorties`          | Séances : date `AAAA-MM-JJ`, durée en secondes, distance en km                          |
+| `objectifSecondes` | Durée minimale pour qu'une séance soit validée (par défaut 0 : toute séance compte)     |
+| `aujourdhui`       | Date du jour `AAAA-MM-JJ` (par défaut : aujourd'hui) ; les jours suivants sont atténués |
+
+## Personnaliser l'apparence
+
+Le texte prend la couleur de la page ; les nuances en sont dérivées, sur fond clair comme sombre.
+Les variables CSS suivantes règlent le reste :
+
+| Variable                                                                   | Rôle                      | Défaut                                  |
+| -------------------------------------------------------------------------- | ------------------------- | --------------------------------------- |
+| `--mw-accent`                                                              | Séances validées et bilan | `#2f9e44`                               |
+| `--mw-calendrier-fond`, `--mw-calendrier-bordure`, `--mw-calendrier-ombre` | Carte du calendrier       | transparent, bordure légère, sans ombre |
+| `--mw-case-fond`, `--mw-case-bordure`                                      | Cases des jours           | nuances de la couleur du texte          |
+
+Chaque case (`mw-jour`) porte des classes et sa date, pour décorer certains jours depuis la feuille de style de l'application :
+`hors-mois`, `faite` (une séance), `validee` (objectif atteint), `a-venir`, et l'attribut `data-date` (`AAAA-MM-JJ`).
+
+```css
+/* Exemple : une étoile sur chaque 1er du mois */
+mw-jour[data-date$='-01']:not(.hors-mois)::after {
+  content: '⭐';
+}
+```

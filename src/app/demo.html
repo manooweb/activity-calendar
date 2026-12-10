@@ -1,0 +1,34 @@
+<main>
+  <h1>@manooweb/activity-calendar</h1>
+  <p>
+    Calendrier mensuel de séances sportives pour Angular. Séances fictives ; le 12 mars sert de «
+    date du jour » : les jours suivants sont atténués.
+  </p>
+
+  <h2>Style par défaut</h2>
+  <p class="code">
+    <code>[objectifSecondes]="1800"</code> : une séance d'au moins 30 minutes est validée.
+  </p>
+  <mw-calendrier
+    [annee]="2026"
+    [mois]="3"
+    [sorties]="sorties"
+    [objectifSecondes]="1800"
+    aujourdhui="2026-03-12"
+  />
+
+  <h2>Personnalisé avec les variables CSS</h2>
+  <p class="code">
+    <code>--mw-accent</code>, <code>--mw-calendrier-fond</code>, <code>--mw-calendrier-ombre</code>,
+    et le 1er du mois décoré grâce à <code>data-date</code>.
+  </p>
+  <div class="sombre">
+    <mw-calendrier
+      [annee]="2026"
+      [mois]="3"
+      [sorties]="sorties"
+      [objectifSecondes]="1800"
+      aujourdhui="2026-03-12"
+    />
+  </div>
+</main>

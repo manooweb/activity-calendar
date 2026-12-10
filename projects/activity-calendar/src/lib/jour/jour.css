@@ -1,0 +1,74 @@
+/*
+ * Couleurs réglables par l'application (variables CSS), avec des valeurs neutres
+ * calculées à partir de la couleur du texte : le calendrier s'adapte à un fond clair ou sombre.
+ */
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 84px;
+  padding: 0 4px 10px;
+  border-radius: 10px;
+  border: 1px dashed var(--mw-case-bordure, color-mix(in srgb, currentColor 15%, transparent));
+  background: var(--mw-case-fond, color-mix(in srgb, currentColor 4%, transparent));
+  /* La case sert de référence de largeur pour ses textes (unités cqi) */
+  container-type: inline-size;
+}
+.numero {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.duree {
+  /* 34 % de la largeur de la case, sans dépasser la taille d'origine */
+  font-size: min(1.35rem, 34cqi);
+  white-space: nowrap;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.km {
+  font-size: 0.75rem;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+@media (max-width: 600px) {
+  :host {
+    min-height: 64px;
+    padding: 0 2px 6px;
+    border-radius: 8px;
+  }
+  .numero {
+    top: 4px;
+    left: 5px;
+    font-size: 0.7rem;
+  }
+  .km {
+    font-size: 0.65rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+  /* Faute de place en largeur, l'unité passe sous le nombre */
+  .unite {
+    display: block;
+  }
+}
+
+:host(.faite) {
+  border: 2px solid color-mix(in srgb, var(--mw-accent, #2f9e44) 50%, transparent);
+}
+:host(.validee) {
+  border-color: var(--mw-accent, #2f9e44);
+  background: color-mix(in srgb, var(--mw-accent, #2f9e44) 10%, transparent);
+}
+:host(.validee) .duree {
+  color: var(--mw-accent, #2f9e44);
+}
+:host(.hors-mois),
+:host(.a-venir) {
+  opacity: 0.45;
+}

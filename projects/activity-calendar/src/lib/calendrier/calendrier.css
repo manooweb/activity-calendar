@@ -1,0 +1,49 @@
+.carte {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-radius: 18px;
+  background: var(--mw-calendrier-fond, transparent);
+  border: 1px solid var(--mw-calendrier-bordure, color-mix(in srgb, currentColor 14%, transparent));
+  box-shadow: var(--mw-calendrier-ombre, none);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  text-transform: capitalize;
+}
+header p {
+  margin: 0;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+}
+strong {
+  color: var(--mw-accent, #2f9e44);
+}
+.grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.entete {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+@media (max-width: 600px) {
+  .carte {
+    padding: 1rem 0.75rem;
+    border-radius: 14px;
+  }
+  .grille {
+    gap: 4px;
+  }
+}

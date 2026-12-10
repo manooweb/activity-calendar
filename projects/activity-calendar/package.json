@@ -1,0 +1,23 @@
+{
+  "name": "@manooweb/activity-calendar",
+  "version": "0.1.0",
+  "description": "Calendrier mensuel de séances sportives pour Angular.",
+  "license": "MIT",
+  "author": "Emmanuel Hesry",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manooweb/activity-calendar.git",
+    "directory": "projects/activity-calendar"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
+  }
+}

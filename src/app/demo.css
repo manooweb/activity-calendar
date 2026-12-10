@@ -1,0 +1,33 @@
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+h2 {
+  margin: 32px 0 4px;
+  font-size: 1.15rem;
+}
+p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+code {
+  font-size: 0.9em;
+}
+
+/* Exemple de thème : fond sombre, accent orange (étoile du 1er : styles.css) */
+.sombre {
+  padding: 16px;
+  border-radius: 16px;
+  color: #f5f5f5;
+  background: #1e2a3a;
+}
+.sombre mw-calendrier {
+  --mw-accent: #ff9f43;
+  --mw-calendrier-fond: #263548;
+  --mw-calendrier-ombre: 0 12px 30px rgb(0 0 0 / 0.3);
+}

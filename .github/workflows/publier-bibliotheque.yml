@@ -1,0 +1,50 @@
+# Publie @manooweb/activity-calendar sur npm quand on pousse un tag de version (ex. v0.1.0).
+# Le tag doit correspondre à la version de projects/activity-calendar/package.json.
+name: Publier la bibliothèque
+
+on:
+  push:
+    tags: ['v*']
+  # Relance manuelle depuis l'onglet Actions (choisir le tag de la version à publier)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # provenance npm : prouve que le paquet vient de ce dépôt et de ce build
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions épinglées par SHA de commit (immuable), version en commentaire
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Vérifier que le tag correspond à la version
+        run: |
+          VERSION=$(node -p "require('./projects/activity-calendar/package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Le tag $GITHUB_REF_NAME ne correspond pas à la version $VERSION"; exit 1
+          fi
+
+      - name: Version déjà publiée ?
+        id: deja
+        run: |
+          VERSION=$(node -p "require('./projects/activity-calendar/package.json').version")
+          if npm view "@manooweb/activity-calendar@$VERSION" version >/dev/null 2>&1; then
+            echo "La version $VERSION est déjà sur npm : rien à publier."
+            echo "publiee=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - run: npm ci
+      - run: npx ng test activity-calendar --watch=false
+      - run: npx ng build activity-calendar
+
+      - name: Publier sur npm
+        if: steps.deja.outputs.publiee != 'oui'
+        run: npm publish ./dist/activity-calendar --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

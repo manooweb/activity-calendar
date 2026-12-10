@@ -1,0 +1,22 @@
+<section class="carte">
+  <header>
+    <h2>{{ titre() }}</h2>
+    <p>
+      <strong>{{ joursValides() }}</strong>
+      {{ joursValides() > 1 ? 'jours validés' : 'jour validé' }} · {{ dureeTotale() }} ·
+      {{ distanceTotale() }} km
+    </p>
+  </header>
+  <div class="grille">
+    @for (libelle of libelles; track $index) {
+      <div class="entete">{{ libelle }}</div>
+    }
+    @for (c of cases(); track c.date) {
+      <mw-jour
+        [jour]="c"
+        [aVenir]="c.date > aujourdhui()"
+        [objectifSecondes]="objectifSecondes()"
+      />
+    }
+  </div>
+</section>
