@@ -99,9 +99,6 @@ export class Calendrier {
     );
   }
 
-  /** Au moins une case à ouvrir : on affiche l'invitation. */
-  protected readonly invitation = computed(() => this.cases().some((c) => this.aSurprise(c)));
-
   /** Surprise affichée : la date en toutes lettres et le texte. */
   protected readonly surpriseOuverte = computed(() => {
     const date = this.ouverte();

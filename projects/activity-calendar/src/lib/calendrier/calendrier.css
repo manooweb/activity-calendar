@@ -49,11 +49,6 @@ strong {
 }
 
 /* ---------- Surprises ---------- */
-.invitation {
-  margin: -0.25rem 0 0.9rem;
-  font-size: 0.9rem;
-  color: color-mix(in srgb, currentColor 75%, transparent);
-}
 .boite-surprise {
   width: min(26rem, calc(100vw - 2rem));
   padding: 0;
