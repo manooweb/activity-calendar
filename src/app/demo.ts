@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Calendrier, Sortie } from '@manooweb/activity-calendar';
+import { Calendrier, Sortie, Surprises } from '@manooweb/activity-calendar';
 
 /** Séances fictives : une sortie par jour ou presque, de durée variable. */
 function seancesFictives(annee: number, mois: number): Sortie[] {
@@ -21,4 +21,13 @@ function seancesFictives(annee: number, mois: number): Sortie[] {
 })
 export class Demo {
   protected readonly sorties = seancesFictives(2026, 3);
+  /** Une surprise par séance validée (les séances de moins de 30 minutes n'en ont pas). */
+  protected readonly surprises: Surprises = {
+    '2026-03-02': 'Deuxième séance : l’habitude commence.',
+    '2026-03-04': 'Si on peut parler en courant, c’est la bonne allure.',
+    '2026-03-06': 'La plus longue de la semaine : 40 minutes.',
+    '2026-03-08': 'Pas de sortie parfaite. Une sortie faite.',
+    '2026-03-09': 'Courir souvent ne veut pas dire courir fort.',
+    '2026-03-10': 'Le footing construit tout le reste.',
+  };
 }

@@ -47,3 +47,65 @@ strong {
     gap: 4px;
   }
 }
+
+/* ---------- Surprises ---------- */
+.invitation {
+  margin: -0.25rem 0 0.9rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+}
+.panneau-surprise {
+  position: relative;
+  margin-top: 1rem;
+  padding: 0.9rem 2.5rem 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--mw-accent, #2f9e44);
+  background: color-mix(in srgb, var(--mw-accent, #2f9e44) 12%, transparent);
+  animation: apparition 0.3s ease-out;
+}
+.panneau-surprise p {
+  margin: 0;
+}
+.panneau-surprise .jour {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mw-accent, #2f9e44);
+}
+.panneau-surprise .jour::first-letter {
+  text-transform: uppercase;
+}
+.panneau-surprise .texte {
+  margin-top: 0.3rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.fermer {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.fermer:hover,
+.fermer:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panneau-surprise {
+    animation: none;
+  }
+}

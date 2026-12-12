@@ -7,6 +7,9 @@
       {{ distanceTotale() }} km
     </p>
   </header>
+  @if (invitation()) {
+    <p class="invitation">Chaque séance validée cache une surprise : ouvre les cases 🎁</p>
+  }
   <div class="grille">
     @for (libelle of libelles; track $index) {
       <div class="entete">{{ libelle }}</div>
@@ -16,7 +19,23 @@
         [jour]="c"
         [aVenir]="c.date > aujourdhui()"
         [objectifSecondes]="objectifSecondes()"
+        [surprise]="aSurprise(c)"
+        [vue]="vues().has(c.date)"
+        [ouverte]="ouverte() === c.date"
+        (ouvrir)="basculer(c.date)"
       />
+    }
+  </div>
+  <!-- Annoncée aux lecteurs d'écran dès qu'elle change -->
+  <div class="zone-surprise" aria-live="polite">
+    @if (surpriseOuverte(); as s) {
+      <div class="panneau-surprise" [attr.data-date]="ouverte()">
+        <p class="jour">🎁 {{ s.jour }}</p>
+        <p class="texte">{{ s.texte }}</p>
+        <button type="button" class="fermer" aria-label="Fermer la surprise" (click)="fermer()">
+          ✕
+        </button>
+      </div>
     }
   </div>
 </section>
