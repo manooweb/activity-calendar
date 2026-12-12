@@ -82,4 +82,16 @@ describe('Calendrier : surprises', () => {
       'Revoir la surprise du 1 décembre',
     );
   });
+
+  it('referme toutes les portes sur demande', async () => {
+    localStorage.setItem(CLE_SURPRISES_VUES, JSON.stringify(['2026-12-01']));
+    const { fixture, page } = await creer();
+    expect(page.querySelector('mw-jour[data-date="2026-12-01"] .porte')).toBeNull();
+
+    page.querySelector<HTMLButtonElement>('.refermer button')!.click();
+    await fixture.whenStable();
+    expect(page.querySelector('mw-jour[data-date="2026-12-01"] .porte')).not.toBeNull();
+    expect(page.querySelector('.refermer')).toBeNull();
+    expect(JSON.parse(localStorage.getItem(CLE_SURPRISES_VUES)!)).toEqual([]);
+  });
 });

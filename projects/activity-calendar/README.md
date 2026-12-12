@@ -42,6 +42,7 @@ Elle devient alors un bouton, marqué d'un 🎁 qui remue de temps en temps ; un
 Au clic (ou Entrée, Espace), le texte s'affiche dans une fenêtre centrée (`<dialog>` natif), visible quel que soit le défilement ; Échap, le bouton « Fermer » ou un clic à côté la referment.
 
 Les cases déjà ouvertes sont retenues dans le navigateur (`localStorage`, clé `CLE_SURPRISES_VUES`) : leur cadeau reste, atténué et immobile.
+Un lien « Refermer les portes », sous la grille dès qu'une porte est ouverte, remet le calendrier comme à la première visite.
 Sans `localStorage` (pré-rendu, navigation privée), le calendrier fonctionne sans cette mémoire.
 Les animations sont coupées si le système demande moins d'animations (`prefers-reduced-motion`).
 
