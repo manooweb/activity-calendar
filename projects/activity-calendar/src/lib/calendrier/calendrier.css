@@ -49,6 +49,24 @@ strong {
 }
 
 /* ---------- Surprises ---------- */
+.refermer {
+  margin: 0.9rem 0 0;
+  text-align: right;
+}
+.refermer button {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, currentColor 65%, transparent);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.refermer button:hover,
+.refermer button:focus-visible {
+  color: inherit;
+}
 .boite-surprise {
   width: min(26rem, calc(100vw - 2rem));
   padding: 0;

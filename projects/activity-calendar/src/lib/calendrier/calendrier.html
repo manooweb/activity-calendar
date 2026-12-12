@@ -23,6 +23,11 @@
       />
     }
   </div>
+  @if (portesOuvertes()) {
+    <p class="refermer">
+      <button type="button" (click)="refermerPortes()">Refermer les portes</button>
+    </p>
+  }
   <!--
     Fenêtre native : centrée et toujours visible, quel que soit le défilement (mobile compris).
     Échap ou un clic à côté la referment ; le navigateur rend ensuite le focus à la case.

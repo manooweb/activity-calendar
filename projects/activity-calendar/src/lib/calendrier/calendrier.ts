@@ -131,6 +131,17 @@ export class Calendrier {
     this.ouverte.set(null);
   }
 
+  /** Au moins une porte ouverte parmi les cases à surprise : on propose de les refermer. */
+  protected readonly portesOuvertes = computed(() =>
+    this.cases().some((c) => this.aSurprise(c) && this.vues().has(c.date)),
+  );
+
+  /** Referme toutes les portes : le visiteur retrouve le calendrier comme à sa première visite. */
+  protected refermerPortes(): void {
+    this.vues.set(new Set());
+    ecrireVues(this.vues());
+  }
+
   /** Un clic sur le fond (la fenêtre elle-même, hors de son contenu) la referme. */
   protected clicBoite(evenement: MouseEvent): void {
     if (evenement.target === evenement.currentTarget) this.fermer();
