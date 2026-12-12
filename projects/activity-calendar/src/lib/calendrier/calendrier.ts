@@ -92,7 +92,8 @@ export class Calendrier {
       month: 'long',
       timeZone: 'UTC',
     }).format(new Date(date));
-    return { jour, texte: this.surprises()[date] };
+    // « mercredi 9 décembre » → « Mercredi 9 décembre »
+    return { jour: jour.charAt(0).toUpperCase() + jour.slice(1), texte: this.surprises()[date] };
   });
 
   /** Ouvre la surprise de la case, ou la referme si elle est déjà affichée. */

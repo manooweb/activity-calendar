@@ -55,7 +55,7 @@ describe('Calendrier : surprises', () => {
       'remettre les chaussures',
     );
     expect(page.querySelector('.panneau-surprise .jour')?.textContent).toContain(
-      'mardi 1 décembre',
+      'Mardi 1 décembre',
     );
     expect(bouton(page, '2026-12-01')?.getAttribute('aria-expanded')).toBe('true');
 
