@@ -41,7 +41,31 @@
   >
     @if (surpriseOuverte(); as s) {
       <div class="panneau-surprise" [attr.data-date]="ouverte()">
-        <p class="cadeau" aria-hidden="true">🎁</p>
+        @if (s.media; as m) {
+          <!-- Le média n'est chargé qu'à l'ouverture de la porte -->
+          @if (m.type === 'image') {
+            <img class="media" [src]="m.src" [alt]="m.alt" />
+          } @else {
+            <!--
+              Vidéo courte : lecture en boucle, sans le son (activable avec les commandes).
+              [muted] et non l'attribut muted : créé par JavaScript, l'attribut ne coupe pas le son,
+              et les navigateurs mobiles bloquent alors la lecture automatique.
+            -->
+            <video
+              class="media"
+              [src]="m.src"
+              [attr.poster]="m.affiche"
+              [attr.aria-label]="m.alt"
+              autoplay
+              [muted]="true"
+              loop
+              playsinline
+              controls
+            ></video>
+          }
+        } @else {
+          <p class="cadeau" aria-hidden="true">🎁</p>
+        }
         <p class="jour" id="mw-surprise-jour">{{ s.jour }}</p>
         <p class="texte">{{ s.texte }}</p>
         <button type="button" class="fermer" (click)="fermer()">Fermer</button>

@@ -94,4 +94,35 @@ describe('Calendrier : surprises', () => {
     expect(page.querySelector('.refermer')).toBeNull();
     expect(JSON.parse(localStorage.getItem(CLE_SURPRISES_VUES)!)).toEqual([]);
   });
+
+  it('affiche la photo ou la vidéo jointe à une surprise', async () => {
+    const { fixture, page } = await creer();
+    fixture.componentRef.setInput('surprises', {
+      '2026-12-01': {
+        texte: 'Avec le chien.',
+        media: { type: 'video', src: 'chien.mp4', alt: 'Le chien court', affiche: 'chien.webp' },
+      },
+      '2026-12-03': {
+        texte: 'Selfie.',
+        media: { type: 'image', src: 'selfie.webp', alt: 'Selfie à la frontale' },
+      },
+    });
+    await fixture.whenStable();
+
+    bouton(page, '2026-12-01')!.click();
+    await fixture.whenStable();
+    const video = page.querySelector<HTMLVideoElement>('.panneau-surprise video')!;
+    expect(video.getAttribute('src')).toBe('chien.mp4');
+    expect(video.getAttribute('poster')).toBe('chien.webp');
+    expect(video.muted).toBe(true);
+    expect(page.querySelector('.panneau-surprise .texte')?.textContent).toContain('Avec le chien');
+
+    page.querySelector<HTMLButtonElement>('.panneau-surprise .fermer')!.click();
+    await fixture.whenStable();
+    bouton(page, '2026-12-03')!.click();
+    await fixture.whenStable();
+    const image = page.querySelector<HTMLImageElement>('.panneau-surprise img')!;
+    expect(image.getAttribute('src')).toBe('selfie.webp');
+    expect(image.alt).toBe('Selfie à la frontale');
+  });
 });
