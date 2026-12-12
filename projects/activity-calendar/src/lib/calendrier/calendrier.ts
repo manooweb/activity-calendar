@@ -1,7 +1,13 @@
-import { Component, computed, input } from '@angular/core';
+import { afterNextRender, Component, computed, input, signal } from '@angular/core';
 import { Jour } from '../jour/jour';
-import { grilleDuMois } from '../grille';
+import { CaseJour, grilleDuMois } from '../grille';
 import { estValidee, formatDureeLongue, formatKm, Sortie } from '../sortie';
+
+/** Surprises du calendrier de l'Avent : un texte par date (AAAA-MM-JJ). */
+export type Surprises = Readonly<Record<string, string>>;
+
+/** Clé du navigateur (localStorage) où sont retenues les cases déjà ouvertes. */
+export const CLE_SURPRISES_VUES = 'mw-calendrier:surprises-vues';
 
 /** Calendrier d'un mois, du lundi au dimanche, avec le bilan du défi. */
 @Component({
@@ -18,8 +24,24 @@ export class Calendrier {
   readonly aujourdhui = input(new Date().toISOString().slice(0, 10));
   /** Durée minimale (en secondes) pour qu'une sortie soit validée ; 0 : toute sortie compte. */
   readonly objectifSecondes = input(0);
+  /**
+   * Surprises à ouvrir. Une case n'en propose une que si sa séance est validée
+   * et que le jour est passé : la surprise récompense la séance.
+   */
+  readonly surprises = input<Surprises>({});
 
   protected readonly libelles = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+  /** Date de la case dont la surprise est affichée (null : aucune). */
+  protected readonly ouverte = signal<string | null>(null);
+  /** Dates des surprises déjà ouvertes, retenues d'une visite à l'autre. */
+  protected readonly vues = signal<ReadonlySet<string>>(new Set());
+
+  constructor() {
+    // Après le premier affichage seulement : au pré-rendu (serveur), il n'y a pas de localStorage,
+    // et la page générée doit rester identique à celle du navigateur au démarrage.
+    afterNextRender(() => this.vues.set(lireVues()));
+  }
 
   protected readonly cases = computed(() =>
     grilleDuMois(this.annee(), this.mois(), this.sorties()),
@@ -45,4 +67,67 @@ export class Calendrier {
   protected readonly distanceTotale = computed(() =>
     formatKm(this.sortiesDuMois().reduce((total, s) => total + s.distanceKm, 0)),
   );
+
+  /** La case propose-t-elle une surprise ? */
+  protected aSurprise(c: CaseJour): boolean {
+    return (
+      c.dansLeMois &&
+      !!c.sortie &&
+      estValidee(c.sortie, this.objectifSecondes()) &&
+      c.date <= this.aujourdhui() &&
+      !!this.surprises()[c.date]
+    );
+  }
+
+  /** Au moins une case à ouvrir : on affiche l'invitation. */
+  protected readonly invitation = computed(() => this.cases().some((c) => this.aSurprise(c)));
+
+  /** Surprise affichée : la date en toutes lettres et le texte. */
+  protected readonly surpriseOuverte = computed(() => {
+    const date = this.ouverte();
+    if (!date) return null;
+    const jour = new Intl.DateTimeFormat('fr-FR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    }).format(new Date(date));
+    return { jour, texte: this.surprises()[date] };
+  });
+
+  /** Ouvre la surprise de la case, ou la referme si elle est déjà affichée. */
+  protected basculer(date: string): void {
+    if (this.ouverte() === date) {
+      this.ouverte.set(null);
+      return;
+    }
+    this.ouverte.set(date);
+    if (!this.vues().has(date)) {
+      const vues = new Set(this.vues()).add(date);
+      this.vues.set(vues);
+      ecrireVues(vues);
+    }
+  }
+
+  protected fermer(): void {
+    this.ouverte.set(null);
+  }
+}
+
+/** localStorage peut être absent (pré-rendu) ou refusé (navigation privée) : on s'en passe. */
+function lireVues(): Set<string> {
+  try {
+    const valeur = JSON.parse(localStorage.getItem(CLE_SURPRISES_VUES) ?? '[]');
+    return new Set(Array.isArray(valeur) ? valeur.filter((d) => typeof d === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function ecrireVues(vues: ReadonlySet<string>): void {
+  try {
+    localStorage.setItem(CLE_SURPRISES_VUES, JSON.stringify([...vues]));
+  } catch {
+    // Pas de mémoire entre les visites : les cadeaux redeviendront « neufs », sans gravité.
+  }
 }
