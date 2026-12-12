@@ -12,8 +12,25 @@ import { Jour } from '../jour/jour';
 import { CaseJour, grilleDuMois } from '../grille';
 import { estValidee, formatDureeLongue, formatKm, Sortie } from '../sortie';
 
-/** Surprises du calendrier de l'Avent : un texte par date (AAAA-MM-JJ). */
-export type Surprises = Readonly<Record<string, string>>;
+/** Photo ou courte vidéo jointe à une surprise. */
+export interface MediaSurprise {
+  type: 'image' | 'video';
+  /** Adresse du fichier (débarrassé de ses métadonnées : position GPS, date, appareil). */
+  src: string;
+  /** Description pour qui ne voit pas l'image (lecteurs d'écran). */
+  alt: string;
+  /** Vidéo : image affichée avant la lecture. */
+  affiche?: string;
+}
+
+/** Une surprise : un texte, et éventuellement une photo ou une vidéo. */
+export interface Surprise {
+  texte: string;
+  media?: MediaSurprise;
+}
+
+/** Surprises du calendrier de l'Avent, par date (AAAA-MM-JJ) : un texte seul, ou une surprise complète. */
+export type Surprises = Readonly<Record<string, string | Surprise>>;
 
 /** Clé du navigateur (localStorage) où sont retenues les cases déjà ouvertes. */
 export const CLE_SURPRISES_VUES = 'mw-calendrier:surprises-vues';
@@ -95,7 +112,7 @@ export class Calendrier {
       !!c.sortie &&
       estValidee(c.sortie, this.objectifSecondes()) &&
       c.date <= this.aujourdhui() &&
-      !!this.surprises()[c.date]
+      !!this.surpriseDu(c.date)
     );
   }
 
@@ -110,7 +127,7 @@ export class Calendrier {
       timeZone: 'UTC',
     }).format(new Date(date));
     // « mercredi 9 décembre » → « Mercredi 9 décembre »
-    return { jour: jour.charAt(0).toUpperCase() + jour.slice(1), texte: this.surprises()[date] };
+    return { jour: jour.charAt(0).toUpperCase() + jour.slice(1), ...this.surpriseDu(date)! };
   });
 
   /** Ouvre la surprise de la case, ou la referme si elle est déjà affichée. */
@@ -129,6 +146,12 @@ export class Calendrier {
 
   protected fermer(): void {
     this.ouverte.set(null);
+  }
+
+  /** Surprise d'une date, toujours sous sa forme complète (un texte seul devient { texte }). */
+  private surpriseDu(date: string): Surprise | undefined {
+    const surprise = this.surprises()[date];
+    return typeof surprise === 'string' ? { texte: surprise } : surprise;
   }
 
   /** Au moins une porte ouverte parmi les cases à surprise : on propose de les refermer. */
