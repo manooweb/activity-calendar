@@ -71,9 +71,6 @@ strong {
   font-weight: 700;
   color: var(--mw-accent, #2f9e44);
 }
-.panneau-surprise .jour::first-letter {
-  text-transform: uppercase;
-}
 .panneau-surprise .texte {
   margin-top: 0.3rem;
   font-size: 1.1rem;
