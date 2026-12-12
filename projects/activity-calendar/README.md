@@ -39,7 +39,7 @@ surprises: Surprises = { '2026-12-01': 'Le plus dur, c’est de remettre les cha
 
 Une case propose sa surprise si sa séance est validée, que le jour est passé et qu'un texte existe pour sa date.
 Elle devient alors un bouton, marqué d'un 🎁 qui remue de temps en temps ; une phrase d'invitation s'affiche au-dessus de la grille.
-Au clic (ou Entrée, Espace), le texte s'affiche sous le calendrier ; un second clic le referme.
+Au clic (ou Entrée, Espace), le texte s'affiche dans une fenêtre centrée (`<dialog>` natif), visible quel que soit le défilement ; Échap, le bouton « Fermer » ou un clic à côté la referment.
 
 Les cases déjà ouvertes sont retenues dans le navigateur (`localStorage`, clé `CLE_SURPRISES_VUES`) : leur cadeau reste, atténué et immobile.
 Sans `localStorage` (pré-rendu, navigation privée), le calendrier fonctionne sans cette mémoire.
@@ -54,6 +54,7 @@ Les variables CSS suivantes règlent le reste :
 | -------------------------------------------------------------------------- | ------------------------- | --------------------------------------- |
 | `--mw-accent`                                                              | Séances validées et bilan | `#2f9e44`                               |
 | `--mw-calendrier-fond`, `--mw-calendrier-bordure`, `--mw-calendrier-ombre` | Carte du calendrier       | transparent, bordure légère, sans ombre |
+| `--mw-surprise-fond`, `--mw-surprise-texte`                                | Fenêtre des surprises     | brun très sombre, texte blanc           |
 | `--mw-case-fond`, `--mw-case-bordure`                                      | Cases des jours           | nuances de la couleur du texte          |
 
 Chaque case (`mw-jour`) porte des classes et sa date, pour décorer certains jours depuis la feuille de style de l'application :

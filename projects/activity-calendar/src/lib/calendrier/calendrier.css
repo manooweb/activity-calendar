@@ -54,55 +54,84 @@ strong {
   font-size: 0.9rem;
   color: color-mix(in srgb, currentColor 75%, transparent);
 }
-.panneau-surprise {
-  position: relative;
-  margin-top: 1rem;
-  padding: 0.9rem 2.5rem 1rem 1.1rem;
-  border-radius: 12px;
+.boite-surprise {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
   border: 1px solid var(--mw-accent, #2f9e44);
-  background: color-mix(in srgb, var(--mw-accent, #2f9e44) 12%, transparent);
+  border-radius: 18px;
+  background: var(--mw-surprise-fond, #1e1712);
+  color: var(--mw-surprise-texte, #fff);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+.boite-surprise:focus {
+  /* À l'ouverture, le navigateur donne le focus à la fenêtre : pas de second contour */
+  outline: none;
+}
+.boite-surprise[open] {
   animation: apparition 0.3s ease-out;
+}
+.boite-surprise::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(3px);
+}
+.panneau-surprise {
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
 }
 .panneau-surprise p {
   margin: 0;
 }
+.panneau-surprise .cadeau {
+  font-size: 2.6rem;
+  line-height: 1;
+  animation: ouverture 0.5s ease-out;
+}
 .panneau-surprise .jour {
-  font-size: 0.85rem;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--mw-accent, #2f9e44);
 }
 .panneau-surprise .texte {
-  margin-top: 0.3rem;
-  font-size: 1.1rem;
-  line-height: 1.4;
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
 }
 .fermer {
-  position: absolute;
-  top: 0.4rem;
-  right: 0.4rem;
-  width: 2rem;
-  height: 2rem;
+  margin-top: 1.25rem;
+  padding: 0.55rem 1.4rem;
   border: 0;
-  border-radius: 50%;
-  background: none;
-  color: inherit;
+  border-radius: 999px;
+  background: var(--mw-accent, #2f9e44);
+  color: #111;
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
-  opacity: 0.7;
 }
-.fermer:hover,
 .fermer:focus-visible {
-  opacity: 1;
-  background: color-mix(in srgb, currentColor 12%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--mw-accent, #2f9e44) 50%, transparent);
+  outline-offset: 3px;
 }
 @keyframes apparition {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: scale(0.9);
+  }
+}
+@keyframes ouverture {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .panneau-surprise {
+  .boite-surprise[open],
+  .panneau-surprise .cadeau {
     animation: none;
   }
 }

@@ -47,7 +47,7 @@ describe('Calendrier : surprises', () => {
     expect(bouton(page, '2026-12-01')?.getAttribute('aria-label')).toBe('Surprise du 1 décembre');
   });
 
-  it('ouvre la surprise au clic, puis la referme au second clic', async () => {
+  it('ouvre la surprise au clic, puis la referme avec le bouton Fermer', async () => {
     const { fixture, page } = await creer();
     bouton(page, '2026-12-01')!.click();
     await fixture.whenStable();
@@ -57,12 +57,11 @@ describe('Calendrier : surprises', () => {
     expect(page.querySelector('.panneau-surprise .jour')?.textContent).toContain(
       'Mardi 1 décembre',
     );
-    expect(bouton(page, '2026-12-01')?.getAttribute('aria-expanded')).toBe('true');
+    expect(bouton(page, '2026-12-01')?.getAttribute('aria-haspopup')).toBe('dialog');
 
-    bouton(page, '2026-12-01')!.click();
+    page.querySelector<HTMLButtonElement>('.panneau-surprise .fermer')!.click();
     await fixture.whenStable();
     expect(page.querySelector('.panneau-surprise')).toBeNull();
-    expect(bouton(page, '2026-12-01')?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('retient les cases ouvertes d’une visite à l’autre', async () => {

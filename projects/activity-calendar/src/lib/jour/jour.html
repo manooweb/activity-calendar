@@ -9,7 +9,7 @@
     type="button"
     class="ouvrir"
     [attr.aria-label]="'Surprise du ' + dateLongue()"
-    [attr.aria-expanded]="ouverte()"
+    aria-haspopup="dialog"
     (click)="ouvrir.emit()"
   >
     <span class="cadeau" aria-hidden="true">🎁</span>
