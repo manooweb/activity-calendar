@@ -125,4 +125,15 @@ describe('Calendrier : surprises', () => {
     expect(image.getAttribute('src')).toBe('selfie.webp');
     expect(image.alt).toBe('Selfie à la frontale');
   });
+
+  it('se referme aussi avec la croix en haut à droite', async () => {
+    const { fixture, page } = await creer();
+    bouton(page, '2026-12-01')!.click();
+    await fixture.whenStable();
+    const croix = page.querySelector<HTMLButtonElement>('.panneau-surprise .croix')!;
+    expect(croix.getAttribute('aria-label')).toBe('Fermer la surprise');
+    croix.click();
+    await fixture.whenStable();
+    expect(page.querySelector('.panneau-surprise')).toBeNull();
+  });
 });

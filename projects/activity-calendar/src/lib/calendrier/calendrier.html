@@ -41,6 +41,10 @@
   >
     @if (surpriseOuverte(); as s) {
       <div class="panneau-surprise" [attr.data-date]="ouverte()">
+        <!-- Croix toujours à portée de pouce, même quand la vidéo occupe l'écran -->
+        <button type="button" class="croix" aria-label="Fermer la surprise" (click)="fermer()">
+          ✕
+        </button>
         @if (s.media; as m) {
           <!-- Le média n'est chargé qu'à l'ouverture de la porte -->
           @if (m.type === 'image') {
