@@ -76,6 +76,32 @@ strong {
   color: var(--mw-surprise-texte, #fff);
   box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
 }
+.panneau-surprise {
+  position: relative;
+}
+.croix {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  /* Fond sombre : la croix reste lisible par-dessus une photo ou une vidéo claire */
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.croix:hover,
+.croix:focus-visible {
+  background: rgb(0 0 0 / 0.85);
+  outline: 2px solid var(--mw-accent, #2f9e44);
+  outline-offset: 1px;
+}
 .boite-surprise:focus {
   /* À l'ouverture, le navigateur donne le focus à la fenêtre : pas de second contour */
   outline: none;
@@ -102,7 +128,9 @@ strong {
 .panneau-surprise .media {
   display: block;
   width: 100%;
+  /* La fenêtre entière doit tenir à l'écran, barres du navigateur mobile comprises (dvh) */
   max-height: 55vh;
+  max-height: min(55dvh, calc(100dvh - 15rem));
   object-fit: contain;
   border-radius: 12px;
   background: #000;
