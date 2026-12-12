@@ -26,16 +26,24 @@
       />
     }
   </div>
-  <!-- Annoncée aux lecteurs d'écran dès qu'elle change -->
-  <div class="zone-surprise" aria-live="polite">
+  <!--
+    Fenêtre native : centrée et toujours visible, quel que soit le défilement (mobile compris).
+    Échap ou un clic à côté la referment ; le navigateur rend ensuite le focus à la case.
+  -->
+  <dialog
+    #boite
+    class="boite-surprise"
+    aria-labelledby="mw-surprise-jour"
+    (close)="fermer()"
+    (click)="clicBoite($event)"
+  >
     @if (surpriseOuverte(); as s) {
       <div class="panneau-surprise" [attr.data-date]="ouverte()">
-        <p class="jour">🎁 {{ s.jour }}</p>
+        <p class="cadeau" aria-hidden="true">🎁</p>
+        <p class="jour" id="mw-surprise-jour">{{ s.jour }}</p>
         <p class="texte">{{ s.texte }}</p>
-        <button type="button" class="fermer" aria-label="Fermer la surprise" (click)="fermer()">
-          ✕
-        </button>
+        <button type="button" class="fermer" (click)="fermer()">Fermer</button>
       </div>
     }
-  </div>
+  </dialog>
 </section>

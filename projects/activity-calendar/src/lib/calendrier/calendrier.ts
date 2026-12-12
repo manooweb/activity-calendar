@@ -1,4 +1,13 @@
-import { afterNextRender, Component, computed, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Jour } from '../jour/jour';
 import { CaseJour, grilleDuMois } from '../grille';
 import { estValidee, formatDureeLongue, formatKm, Sortie } from '../sortie';
@@ -37,7 +46,18 @@ export class Calendrier {
   /** Dates des surprises déjà ouvertes, retenues d'une visite à l'autre. */
   protected readonly vues = signal<ReadonlySet<string>>(new Set());
 
+  private readonly boite = viewChild<ElementRef<HTMLDialogElement>>('boite');
+
   constructor() {
+    // La fenêtre suit l'état : ouverte quand une date est choisie, fermée sinon.
+    effect(() => {
+      const boite = this.boite()?.nativeElement;
+      // showModal n'existe ni au pré-rendu ni dans certains environnements de test
+      if (!boite || typeof boite.showModal !== 'function') return;
+      if (this.ouverte() && !boite.open) boite.showModal();
+      if (!this.ouverte() && boite.open) boite.close();
+    });
+
     // Après le premier affichage seulement : au pré-rendu (serveur), il n'y a pas de localStorage,
     // et la page générée doit rester identique à celle du navigateur au démarrage.
     afterNextRender(() => this.vues.set(lireVues()));
@@ -112,6 +132,11 @@ export class Calendrier {
 
   protected fermer(): void {
     this.ouverte.set(null);
+  }
+
+  /** Un clic sur le fond (la fenêtre elle-même, hors de son contenu) la referme. */
+  protected clicBoite(evenement: MouseEvent): void {
+    if (evenement.target === evenement.currentTarget) this.fermer();
   }
 }
 

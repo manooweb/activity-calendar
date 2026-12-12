@@ -86,8 +86,9 @@
   cursor: pointer;
 }
 .ouvrir:focus-visible {
-  outline: 3px solid var(--mw-accent, #2f9e44);
-  outline-offset: 2px;
+  /* Halo plutôt qu'un second contour : la case validée a déjà sa bordure */
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mw-accent, #2f9e44) 45%, transparent);
 }
 .cadeau {
   position: absolute;
@@ -134,29 +135,8 @@
   opacity: 0.45;
   animation: none;
 }
-/* Surprise affichée : la case est mise en avant, le cadeau saute */
-:host(.ouverte) {
-  outline: 2px solid var(--mw-accent, #2f9e44);
-  outline-offset: 2px;
-}
-:host(.ouverte) .cadeau {
-  opacity: 1;
-  animation: ouverture 0.45s ease-out;
-}
-@keyframes ouverture {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.7) rotate(-10deg);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .cadeau,
-  :host(.ouverte) .cadeau {
+  .cadeau {
     animation: none;
   }
   :host(.surprise) {
