@@ -31,20 +31,23 @@ describe('Calendrier : surprises', () => {
 
   beforeEach(() => localStorage.clear());
 
-  it('sans surprises, rien ne change : ni bouton ni invitation', async () => {
+  it('sans surprises, rien ne change : ni bouton ni porte', async () => {
     const { page } = await creer(false);
     expect(page.querySelectorAll('button.ouvrir').length).toBe(0);
-    expect(page.querySelector('.invitation')).toBeNull();
+    expect(page.querySelector('.porte')).toBeNull();
   });
 
   it('ne propose une surprise que sur une séance validée, passée, qui en a une', async () => {
     const { page } = await creer();
     expect(bouton(page, '2026-12-01')).not.toBeNull();
+    // Porte fermée, cadeau dessus, tant que la case n'a pas été ouverte
+    expect(page.querySelector('mw-jour[data-date="2026-12-01"] .porte .cadeau')).not.toBeNull();
     expect(bouton(page, '2026-12-02')).toBeNull(); // séance trop courte
     expect(bouton(page, '2026-12-03')).toBeNull(); // pas de texte
     expect(bouton(page, '2026-12-05')).toBeNull(); // jour à venir
-    expect(page.querySelector('.invitation')).not.toBeNull();
-    expect(bouton(page, '2026-12-01')?.getAttribute('aria-label')).toBe('Surprise du 1 décembre');
+    expect(bouton(page, '2026-12-01')?.getAttribute('aria-label')).toBe(
+      'Ouvrir la surprise du 1 décembre',
+    );
   });
 
   it('ouvre la surprise au clic, puis la referme avec le bouton Fermer', async () => {
@@ -71,8 +74,12 @@ describe('Calendrier : surprises', () => {
     expect(JSON.parse(localStorage.getItem(CLE_SURPRISES_VUES)!)).toEqual(['2026-12-01']);
 
     const seconde = await creer();
-    expect(seconde.page.querySelector('mw-jour[data-date="2026-12-01"]')?.classList).toContain(
-      'vue',
+    const caseVue = seconde.page.querySelector('mw-jour[data-date="2026-12-01"]')!;
+    expect(caseVue.classList).toContain('vue');
+    // Porte déjà ouverte : la séance est visible, on peut revoir la surprise
+    expect(caseVue.querySelector('.porte')).toBeNull();
+    expect(bouton(seconde.page, '2026-12-01')?.getAttribute('aria-label')).toBe(
+      'Revoir la surprise du 1 décembre',
     );
   });
 });

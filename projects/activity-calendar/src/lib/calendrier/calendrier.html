@@ -7,9 +7,6 @@
       {{ distanceTotale() }} km
     </p>
   </header>
-  @if (invitation()) {
-    <p class="invitation">Chaque séance validée cache une surprise : ouvre les cases 🎁</p>
-  }
   <div class="grille">
     @for (libelle of libelles; track $index) {
       <div class="entete">{{ libelle }}</div>
