@@ -17,6 +17,20 @@
     aujourdhui="2026-03-12"
   />
 
+  <h2>Avec des surprises</h2>
+  <p class="code">
+    <code>[surprises]="{{ '{' }} '2026-03-02': '…' {{ '}' }}"</code> : chaque séance validée qui a
+    un texte devient une case à ouvrir. Les cases déjà ouvertes sont retenues par le navigateur.
+  </p>
+  <mw-calendrier
+    [annee]="2026"
+    [mois]="3"
+    [sorties]="sorties"
+    [objectifSecondes]="1800"
+    [surprises]="surprises"
+    aujourdhui="2026-03-12"
+  />
+
   <h2>Personnalisé avec les variables CSS</h2>
   <p class="code">
     <code>--mw-accent</code>, <code>--mw-calendrier-fond</code>, <code>--mw-calendrier-ombre</code>,

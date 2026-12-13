@@ -54,3 +54,165 @@ strong {
   letter-spacing: 0.12em;
   color: attenue(45%);
 }
+
+// ---------- Surprises ----------
+
+.refermer {
+  margin: 0.9rem 0 0;
+  text-align: right;
+
+  button {
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    color: attenue(65%);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: inherit;
+    }
+  }
+}
+
+// Fenêtre de la surprise (<dialog> natif)
+.boite-surprise {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid $accent;
+  border-radius: 18px;
+  background: var(--mw-surprise-fond, #1e1712);
+  color: var(--mw-surprise-texte, #fff);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+
+  // À l'ouverture, le navigateur donne le focus à la fenêtre : pas de second contour
+  &:focus {
+    outline: none;
+  }
+
+  &[open] {
+    animation: apparition 0.3s ease-out;
+
+    @include sans-animation {
+      animation: none;
+    }
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.panneau-surprise {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+
+  .cadeau {
+    font-size: 2.6rem;
+    line-height: 1;
+    animation: ouverture 0.5s ease-out;
+
+    @include sans-animation {
+      animation: none;
+    }
+  }
+
+  .media {
+    display: block;
+    width: 100%;
+    // La fenêtre entière doit tenir à l'écran, barres du navigateur mobile comprises (dvh)
+    max-height: 55vh;
+    max-height: min(55dvh, calc(100dvh - 15rem));
+    object-fit: contain;
+    border-radius: 12px;
+    background: #000;
+    animation: apparition 0.4s ease-out;
+
+    @include sans-animation {
+      animation: none;
+    }
+  }
+
+  .jour {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: $accent;
+  }
+
+  .texte {
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+}
+
+.croix {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  // Fond sombre : la croix reste lisible par-dessus une photo ou une vidéo claire
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgb(0 0 0 / 0.85);
+    outline: 2px solid $accent;
+    outline-offset: 1px;
+  }
+}
+
+.fermer {
+  margin-top: 1.25rem;
+  padding: 0.55rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: $accent;
+  color: #111;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid accent-attenue(50%);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes ouverture {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
