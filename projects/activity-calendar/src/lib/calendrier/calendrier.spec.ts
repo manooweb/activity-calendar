@@ -6,7 +6,7 @@ describe('Calendrier : surprises', () => {
     { date: '2026-12-01', dureeSecondes: 1821, distanceKm: 5.07 }, // validée
     { date: '2026-12-02', dureeSecondes: 1500, distanceKm: 4.2 }, // moins de 30 min
     { date: '2026-12-03', dureeSecondes: 1973, distanceKm: 5.52 }, // validée, sans surprise
-    { date: '2026-12-05', dureeSecondes: 1900, distanceKm: 5.3 }, // validée, mais après « aujourd'hui »
+    { date: '2026-12-05', dureeSecondes: 1900, distanceKm: 5.3 }, // validée, mais après "aujourd'hui"
   ];
   const surprises = {
     '2026-12-01': 'Le plus dur, c’est de remettre les chaussures.',

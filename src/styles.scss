@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f2328;
+  background: #fff;
+}
+
+// Exemple de thème, réuni en un seul endroit : il est global pour pouvoir décorer
+// les cases (mw-jour) depuis l'extérieur de la bibliothèque.
+.sombre {
+  padding: 16px;
+  border-radius: 16px;
+  color: #f5f5f5;
+  background: #1e2a3a;
+
+  // Couleurs du calendrier : variables CSS de la bibliothèque
+  mw-calendrier {
+    --mw-accent: #ff9f43;
+    --mw-calendrier-fond: #263548;
+    --mw-calendrier-ombre: 0 12px 30px rgb(0 0 0 / 0.3);
+  }
+
+  // Décorer un jour grâce à sa date : une étoile sur le 1er du mois
+  mw-jour[data-date$='-01']:not(.hors-mois)::after {
+    content: '⭐';
+    position: absolute;
+    right: 6px;
+    bottom: 4px;
+  }
+}

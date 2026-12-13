@@ -40,7 +40,7 @@ export const CLE_SURPRISES_VUES = 'mw-calendrier:surprises-vues';
   selector: 'mw-calendrier',
   imports: [Jour],
   templateUrl: './calendrier.html',
-  styleUrl: './calendrier.css',
+  styleUrl: './calendrier.scss',
 })
 export class Calendrier {
   readonly annee = input.required<number>();
@@ -126,7 +126,7 @@ export class Calendrier {
       month: 'long',
       timeZone: 'UTC',
     }).format(new Date(date));
-    // « mercredi 9 décembre » → « Mercredi 9 décembre »
+    // "mercredi 9 décembre" → "Mercredi 9 décembre"
     return { jour: jour.charAt(0).toUpperCase() + jour.slice(1), ...this.surpriseDu(date)! };
   });
 
@@ -185,6 +185,6 @@ function ecrireVues(vues: ReadonlySet<string>): void {
   try {
     localStorage.setItem(CLE_SURPRISES_VUES, JSON.stringify([...vues]));
   } catch {
-    // Pas de mémoire entre les visites : les cadeaux redeviendront « neufs », sans gravité.
+    // Pas de mémoire entre les visites : les cadeaux redeviendront "neufs", sans gravité.
   }
 }

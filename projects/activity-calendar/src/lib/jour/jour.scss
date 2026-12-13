@@ -1,0 +1,200 @@
+@use '../outils' as *;
+
+// Couleurs réglables par l'application (variables CSS --mw-*), avec des valeurs neutres
+// dérivées de la couleur du texte : le calendrier s'adapte à un fond clair ou sombre.
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 84px;
+  padding: 0 4px 10px;
+  border-radius: 10px;
+  border: 1px dashed var(--mw-case-bordure, #{attenue(15%)});
+  background: var(--mw-case-fond, #{attenue(4%)});
+  // La case sert de référence de largeur pour ses textes (unités cqi)
+  container-type: inline-size;
+
+  @include mobile {
+    min-height: 64px;
+    padding: 0 2px 6px;
+    border-radius: 8px;
+  }
+}
+
+.numero {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: attenue(45%);
+
+  @include mobile {
+    top: 4px;
+    left: 5px;
+    font-size: 0.7rem;
+  }
+}
+
+.duree {
+  // 34 % de la largeur de la case, sans dépasser la taille d'origine
+  font-size: min(1.35rem, 34cqi);
+  white-space: nowrap;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.km {
+  font-size: 0.75rem;
+  color: attenue(70%);
+
+  @include mobile {
+    font-size: 0.65rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+
+// Faute de place en largeur, l'unité passe sous le nombre
+.unite {
+  @include mobile {
+    display: block;
+  }
+}
+
+// ---------- États de la case ----------
+
+:host(.faite) {
+  border: 2px solid accent-attenue(50%);
+}
+
+:host(.validee) {
+  border-color: $accent;
+  background: accent-attenue(10%);
+
+  .duree {
+    color: $accent;
+  }
+}
+
+:host(.hors-mois),
+:host(.a-venir) {
+  opacity: 0.45;
+}
+
+// ---------- Case à surprise : une porte de calendrier de l'Avent ----------
+
+.ouvrir {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  // Profondeur pour le pivot de la porte
+  perspective: 500px;
+
+  // Halo plutôt qu'un second contour : la case validée a déjà sa bordure
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px accent-attenue(45%);
+  }
+
+  // Au survol, la porte s'entrouvre un peu : "clique-moi"
+  @media (hover: hover) {
+    &:hover .porte {
+      transform: rotateY(-18deg);
+      transition: transform 0.2s ease;
+
+      @include sans-animation {
+        transform: none;
+      }
+    }
+  }
+}
+
+// Porte fermée : recouvre la case, numéro au centre, cadeau dans le coin
+.porte {
+  position: absolute;
+  inset: -2px; // recouvre aussi la bordure de la case
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  border: 2px solid var(--mw-porte-bordure, #{$accent});
+  background: var(--mw-porte-fond, color-mix(in srgb, currentColor 12%, #000 30%));
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.12);
+  transform-origin: left center;
+  backface-visibility: hidden;
+
+  .cadeau {
+    animation: vibration 2.6s ease-in-out infinite;
+
+    @include sans-animation {
+      animation: none;
+    }
+  }
+}
+
+.porte-numero {
+  font-size: min(1.6rem, 40cqi);
+  font-weight: 800;
+  color: var(--mw-porte-texte, rgb(255 255 255 / 0.85));
+}
+
+// Au clic, la porte pivote sur sa charnière gauche, comme un vrai calendrier de l'Avent
+:host(.en-ouverture) .porte {
+  animation: pivot 0.65s ease-in forwards;
+
+  @include sans-animation {
+    animation: none;
+  }
+}
+
+@keyframes pivot {
+  from {
+    transform: rotateY(-18deg);
+  }
+  to {
+    transform: rotateY(-110deg);
+    opacity: 0;
+  }
+}
+
+// Cadeau : il vibre par courtes secousses tant que la porte est fermée
+.cadeau {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: min(1.05rem, 26cqi);
+  line-height: 1;
+}
+
+@keyframes vibration {
+  0%,
+  22%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  2%,
+  10%,
+  18% {
+    transform: translate(-1px, 0) rotate(-12deg) scale(1.1);
+  }
+  6%,
+  14% {
+    transform: translate(1px, 0) rotate(12deg) scale(1.1);
+  }
+}
+
+// Porte déjà ouverte : la séance est visible, le cadeau reste en petit, atténué, pour revoir la surprise
+:host(.vue) .cadeau {
+  opacity: 0.45;
+}
