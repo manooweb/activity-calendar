@@ -3,3 +3,23 @@
   <span class="duree">{{ formatDuree(sortie.dureeSecondes) }}</span>
   <span class="km">{{ formatKm(sortie.distanceKm) }}<span class="unite"> km</span></span>
 }
+@if (surprise()) {
+  <!-- Le bouton recouvre toute la case : on clique n'importe où dessus -->
+  <button
+    type="button"
+    class="ouvrir"
+    [attr.aria-label]="(vue() ? 'Revoir la surprise du ' : 'Ouvrir la surprise du ') + dateLongue()"
+    aria-haspopup="dialog"
+    (click)="cliquer()"
+  >
+    @if (!vue()) {
+      <!-- Porte fermée : elle cache la séance tant que le visiteur ne l'a pas ouverte -->
+      <span class="porte" aria-hidden="true">
+        <span class="porte-numero">{{ jour().numero }}</span>
+        <span class="cadeau" [style.animation-delay]="decalage()">🎁</span>
+      </span>
+    } @else {
+      <span class="cadeau" aria-hidden="true">🎁</span>
+    }
+  </button>
+}

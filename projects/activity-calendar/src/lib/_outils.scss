@@ -24,3 +24,10 @@ $mobile-max: 600px;
     @content;
   }
 }
+
+/// Règles appliquées quand le visiteur demande de réduire les animations.
+@mixin sans-animation {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

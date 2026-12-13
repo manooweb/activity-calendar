@@ -1,6 +1,6 @@
 {
   "name": "@manooweb/activity-calendar",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Calendrier mensuel de séances sportives pour Angular.",
   "license": "MIT",
   "author": "Emmanuel Hesry",
