@@ -8,7 +8,7 @@ import { estValidee, formatDureeLongue, formatKm, Sortie } from '../sortie';
   selector: 'mw-calendrier',
   imports: [Jour],
   templateUrl: './calendrier.html',
-  styleUrl: './calendrier.css',
+  styleUrl: './calendrier.scss',
 })
 export class Calendrier {
   readonly annee = input.required<number>();

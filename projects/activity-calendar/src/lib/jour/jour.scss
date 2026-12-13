@@ -1,0 +1,87 @@
+@use '../outils' as *;
+
+// Couleurs réglables par l'application (variables CSS --mw-*), avec des valeurs neutres
+// dérivées de la couleur du texte : le calendrier s'adapte à un fond clair ou sombre.
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 84px;
+  padding: 0 4px 10px;
+  border-radius: 10px;
+  border: 1px dashed var(--mw-case-bordure, #{attenue(15%)});
+  background: var(--mw-case-fond, #{attenue(4%)});
+  // La case sert de référence de largeur pour ses textes (unités cqi)
+  container-type: inline-size;
+
+  @include mobile {
+    min-height: 64px;
+    padding: 0 2px 6px;
+    border-radius: 8px;
+  }
+}
+
+.numero {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: attenue(45%);
+
+  @include mobile {
+    top: 4px;
+    left: 5px;
+    font-size: 0.7rem;
+  }
+}
+
+.duree {
+  // 34 % de la largeur de la case, sans dépasser la taille d'origine
+  font-size: min(1.35rem, 34cqi);
+  white-space: nowrap;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.km {
+  font-size: 0.75rem;
+  color: attenue(70%);
+
+  @include mobile {
+    font-size: 0.65rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+
+// Faute de place en largeur, l'unité passe sous le nombre
+.unite {
+  @include mobile {
+    display: block;
+  }
+}
+
+// ---------- États de la case ----------
+
+:host(.faite) {
+  border: 2px solid accent-attenue(50%);
+}
+
+:host(.validee) {
+  border-color: $accent;
+  background: accent-attenue(10%);
+
+  .duree {
+    color: $accent;
+  }
+}
+
+:host(.hors-mois),
+:host(.a-venir) {
+  opacity: 0.45;
+}

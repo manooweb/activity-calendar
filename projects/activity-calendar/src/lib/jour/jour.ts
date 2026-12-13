@@ -6,7 +6,7 @@ import { estValidee, formatDuree, formatKm } from '../sortie';
 @Component({
   selector: 'mw-jour',
   templateUrl: './jour.html',
-  styleUrl: './jour.css',
+  styleUrl: './jour.scss',
   host: {
     '[class.hors-mois]': '!jour().dansLeMois',
     '[class.faite]': '!!jour().sortie',

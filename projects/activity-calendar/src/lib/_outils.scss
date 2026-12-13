@@ -1,0 +1,26 @@
+// Outils SCSS communs aux composants de la bibliothèque.
+// Ils n'existent qu'à la compilation : le paquet publié ne contient que du CSS.
+
+// Couleur d'accent (séances validées, bilan), réglable par l'application avec --mw-accent.
+$accent: var(--mw-accent, #2f9e44);
+
+// Écrans étroits (téléphone en portrait).
+$mobile-max: 600px;
+
+/// Nuance de la couleur du texte : le calendrier reste lisible sur fond clair comme sombre.
+/// Ex. attenue(45%) donne la couleur du texte à 45 % d'opacité.
+@function attenue($part) {
+  @return color-mix(in srgb, currentColor $part, transparent);
+}
+
+/// Nuance de la couleur d'accent, mélangée à du transparent.
+@function accent-attenue($part) {
+  @return color-mix(in srgb, $accent $part, transparent);
+}
+
+/// Règles réservées aux écrans étroits.
+@mixin mobile {
+  @media (max-width: $mobile-max) {
+    @content;
+  }
+}
