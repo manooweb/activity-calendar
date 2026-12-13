@@ -6,7 +6,7 @@ import { estValidee, formatDuree, formatKm } from '../sortie';
 @Component({
   selector: 'mw-jour',
   templateUrl: './jour.html',
-  styleUrl: './jour.css',
+  styleUrl: './jour.scss',
   host: {
     '[class.hors-mois]': '!jour().dansLeMois',
     '[class.faite]': '!!jour().sortie',
@@ -44,7 +44,7 @@ export class Jour {
     return !!sortie && estValidee(sortie, this.objectifSecondes());
   });
 
-  /** « 9 décembre » : nom accessible du bouton, la case n'affichant que le numéro. */
+  /** "9 décembre" : nom accessible du bouton, la case n'affichant que le numéro. */
   protected readonly dateLongue = computed(() =>
     new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
       new Date(this.jour().date),

@@ -17,7 +17,7 @@ function seancesFictives(annee: number, mois: number): Sortie[] {
   selector: 'app-root',
   imports: [Calendrier],
   templateUrl: './demo.html',
-  styleUrl: './demo.css',
+  styleUrl: './demo.scss',
 })
 export class Demo {
   protected readonly sorties = seancesFictives(2026, 3);
