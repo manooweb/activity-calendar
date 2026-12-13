@@ -48,7 +48,7 @@ jobs:
       - run: npx ng test activity-calendar --watch=false
       - run: npx ng build activity-calendar
 
-      # La publication de confiance n'autorise que la mise en attente (« npm stage publish ») :
+      # La publication de confiance n'autorise que la mise en attente ("npm stage publish") :
       # la version n'est publiée qu'après approbation sur npmjs.com, avec la double authentification.
       - name: Mettre la version en attente sur npm
         if: steps.deja.outputs.publiee != 'oui'
