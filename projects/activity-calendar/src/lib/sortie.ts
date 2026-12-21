@@ -11,10 +11,12 @@ export function estValidee(sortie: Sortie, objectifSecondes = 0): boolean {
   return sortie.dureeSecondes >= objectifSecondes;
 }
 
-/** 1712 → "28:32" */
+/** 1712 → "28:32" ; dès une heure, 5837 → "1:37:17" */
 export function formatDuree(secondes: number): string {
-  const minutes = Math.floor(secondes / 60);
-  return `${minutes}:${String(secondes % 60).padStart(2, '0')}`;
+  const heures = Math.floor(secondes / 3600);
+  const minutes = Math.floor((secondes % 3600) / 60);
+  const ss = String(secondes % 60).padStart(2, '0');
+  return heures > 0 ? `${heures}:${String(minutes).padStart(2, '0')}:${ss}` : `${minutes}:${ss}`;
 }
 
 /** 12918 → "3 h 35" */

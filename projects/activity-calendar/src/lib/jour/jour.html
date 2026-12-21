@@ -1,6 +1,8 @@
 <span class="numero">{{ jour().numero }}</span>
 @if (jour().sortie; as sortie) {
-  <span class="duree">{{ formatDuree(sortie.dureeSecondes) }}</span>
+  <span class="duree" [class.longue]="sortie.dureeSecondes >= 3600">{{
+    formatDuree(sortie.dureeSecondes)
+  }}</span>
   <span class="km">{{ formatKm(sortie.distanceKm) }}<span class="unite"> km</span></span>
 }
 @if (surprise()) {

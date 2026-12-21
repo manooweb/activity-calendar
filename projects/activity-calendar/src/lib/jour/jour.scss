@@ -46,6 +46,11 @@
   white-space: nowrap;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+
+  // "1:37:17" : deux caractères de plus, on réduit pour rester dans la case
+  &.longue {
+    font-size: min(1.35rem, 25cqi);
+  }
 }
 
 .km {
