@@ -33,6 +33,8 @@ describe('règle et formats du défi', () => {
 
   it('formate durées et distances à la française', () => {
     expect(formatDuree(1712)).toBe('28:32');
+    expect(formatDuree(3600)).toBe('1:00:00');
+    expect(formatDuree(5837)).toBe('1:37:17');
     expect(formatDureeLongue(12918)).toBe('3 h 35');
     expect(formatKm(5.07)).toBe('5,07');
   });
