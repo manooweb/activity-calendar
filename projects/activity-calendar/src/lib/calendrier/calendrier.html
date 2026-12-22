@@ -17,6 +17,7 @@
         [aVenir]="c.date > aujourdhui()"
         [objectifSecondes]="objectifSecondes()"
         [surprise]="aSurprise(c)"
+        [icone]="iconeDu(c.date)"
         [vue]="vues().has(c.date)"
         [ouverte]="ouverte() === c.date"
         (ouvrir)="basculer(c.date)"
@@ -68,7 +69,7 @@
             ></video>
           }
         } @else {
-          <p class="cadeau" aria-hidden="true">🎁</p>
+          <p class="cadeau" aria-hidden="true">{{ s.icone ?? iconeParDefaut }}</p>
         }
         <p class="jour" id="mw-surprise-jour">{{ s.jour }}</p>
         <p class="texte">{{ s.texte }}</p>

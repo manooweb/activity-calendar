@@ -25,9 +25,15 @@ export interface MediaSurprise {
 
 /** Une surprise : un texte, et éventuellement une photo ou une vidéo. */
 export interface Surprise {
+  /** Les retours à la ligne (\n) sont conservés à l'affichage. */
   texte: string;
   media?: MediaSurprise;
+  /** Emoji de la porte et de la fenêtre (🎁 par défaut), par exemple 🎉 après Noël. */
+  icone?: string;
 }
+
+/** Icône d'une surprise qui n'en précise pas. */
+export const ICONE_PAR_DEFAUT = '🎁';
 
 /** Surprises du calendrier de l'Avent, par date (AAAA-MM-JJ) : un texte seul, ou une surprise complète. */
 export type Surprises = Readonly<Record<string, string | Surprise>>;
@@ -57,6 +63,8 @@ export class Calendrier {
   readonly surprises = input<Surprises>({});
 
   protected readonly libelles = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+  protected readonly iconeParDefaut = ICONE_PAR_DEFAUT;
 
   /** Date de la case dont la surprise est affichée (null : aucune). */
   protected readonly ouverte = signal<string | null>(null);
@@ -146,6 +154,11 @@ export class Calendrier {
 
   protected fermer(): void {
     this.ouverte.set(null);
+  }
+
+  /** Icône de la porte d'une case (🎁 si la surprise n'en précise pas). */
+  protected iconeDu(date: string): string {
+    return this.surpriseDu(date)?.icone ?? ICONE_PAR_DEFAUT;
   }
 
   /** Surprise d'une date, toujours sous sa forme complète (un texte seul devient { texte }). */

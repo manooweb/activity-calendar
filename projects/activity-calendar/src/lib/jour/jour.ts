@@ -26,6 +26,8 @@ export class Jour {
   readonly objectifSecondes = input(0);
   /** La case cache une surprise : elle devient un bouton. */
   readonly surprise = input(false);
+  /** Emoji affiché sur la porte de la surprise. */
+  readonly icone = input('🎁');
   /** La surprise a déjà été ouverte (cette visite ou une précédente) : la porte reste ouverte. */
   readonly vue = input(false);
   /** La surprise de cette case est affichée en ce moment. */

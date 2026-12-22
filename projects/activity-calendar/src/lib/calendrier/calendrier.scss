@@ -151,6 +151,8 @@ strong {
 
   .texte {
     margin-top: 0.5rem;
+    // Le texte peut tenir sur plusieurs paragraphes (\n), par exemple une phrase puis un bilan
+    white-space: pre-line;
     font-size: 1.2rem;
     line-height: 1.45;
   }

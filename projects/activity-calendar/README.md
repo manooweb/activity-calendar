@@ -41,6 +41,9 @@ Une case propose sa surprise si sa séance est validée, que le jour est passé 
 Elle devient alors un bouton, marqué d'un 🎁 qui remue de temps en temps ; une phrase d'invitation s'affiche au-dessus de la grille.
 Au clic (ou Entrée, Espace), le texte s'affiche dans une fenêtre centrée (`<dialog>` natif), visible quel que soit le défilement ; Échap, le bouton "Fermer" ou un clic à côté la referment.
 
+Une surprise peut changer d'emoji avec `icone` (🎁 par défaut, `ICONE_PAR_DEFAUT`), par exemple `{ texte: 'Après Noël.', icone: '🎉' }`.
+Les retours à la ligne du texte (`\n`) sont conservés : une phrase, puis un bilan, par exemple.
+
 Les cases déjà ouvertes sont retenues dans le navigateur (`localStorage`, clé `CLE_SURPRISES_VUES`) : leur cadeau reste, atténué et immobile.
 Un lien "Refermer les portes", sous la grille dès qu'une porte est ouverte, remet le calendrier comme à la première visite.
 Sans `localStorage` (pré-rendu, navigation privée), le calendrier fonctionne sans cette mémoire.
