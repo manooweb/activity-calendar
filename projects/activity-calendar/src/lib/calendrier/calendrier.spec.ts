@@ -126,6 +126,25 @@ describe('Calendrier : surprises', () => {
     expect(image.alt).toBe('Selfie à la frontale');
   });
 
+  it('affiche l’icône choisie pour une surprise, 🎁 sinon', async () => {
+    const { fixture, page } = await creer();
+    fixture.componentRef.setInput('surprises', {
+      '2026-12-01': { texte: 'Après Noël.\n\nBilan : 31 jours sur 31.', icone: '🎉' },
+      '2026-12-03': 'Phrase seule.',
+    });
+    await fixture.whenStable();
+
+    const cadeau = (date: string) =>
+      page.querySelector(`mw-jour[data-date="${date}"] .cadeau`)?.textContent?.trim();
+    expect(cadeau('2026-12-01')).toBe('🎉');
+    expect(cadeau('2026-12-03')).toBe('🎁');
+
+    bouton(page, '2026-12-01')!.click();
+    await fixture.whenStable();
+    expect(page.querySelector('.panneau-surprise .cadeau')?.textContent?.trim()).toBe('🎉');
+    expect(page.querySelector('.panneau-surprise .texte')?.textContent).toContain('\n\nBilan');
+  });
+
   it('se referme aussi avec la croix en haut à droite', async () => {
     const { fixture, page } = await creer();
     bouton(page, '2026-12-01')!.click();

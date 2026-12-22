@@ -18,10 +18,10 @@
       <!-- Porte fermée : elle cache la séance tant que le visiteur ne l'a pas ouverte -->
       <span class="porte" aria-hidden="true">
         <span class="porte-numero">{{ jour().numero }}</span>
-        <span class="cadeau" [style.animation-delay]="decalage()">🎁</span>
+        <span class="cadeau" [style.animation-delay]="decalage()">{{ icone() }}</span>
       </span>
     } @else {
-      <span class="cadeau" aria-hidden="true">🎁</span>
+      <span class="cadeau" aria-hidden="true">{{ icone() }}</span>
     }
   </button>
 }
